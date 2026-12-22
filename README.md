@@ -1,15 +1,15 @@
-# IBM Cloud Internship Project
+# IBM Cloud Internship
 ## Text-to-Speech and Speech-to-Text Using IBM Watson
 
 ## 1. Introduction
 
-This project demonstrates the implementation of two AI-powered speech processing services offered by IBM Cloud: **Text-to-Speech (TTS)** and **Speech-to-Text (STT)**.
+This assignment demonstrates the implementation of two AI-powered speech processing services offered by IBM Cloud: **Text-to-Speech (TTS)** and **Speech-to-Text (STT)**.
 
-The project utilizes IBM Watson's cloud-based services to convert written text into spoken audio and recognize spoken language by converting audio input into text.
+The assignment utilizes IBM Watson's cloud-based services to convert written text into spoken audio and recognize spoken language by converting audio input into text.
 
 Both services are integrated using their respective API credentials and service URLs obtained through the IBM Cloud platform. The implementation and execution are performed using the Linux operating system and terminal.
 
-## 2. Project Objectives
+## 2. Assignment Objectives
 
 The primary objectives of this project are:
 
@@ -28,7 +28,6 @@ The primary objectives of this project are:
 | IBM Watson Text to Speech | Converts text into spoken audio |
 | IBM Watson Speech to Text | Converts audio into written text |
 | Linux (Ubuntu) | Operating system |
-| Python | Programming language (if applicable to the Getting Started example) |
 | REST API | Communication between the application and IBM Cloud |
 | Terminal | Development and execution environment |
 | ALSA (aplay) | Audio playback utility |
