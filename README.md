@@ -1,8 +1,8 @@
 # IBM Cloud Computing Internship
 
-## Cloudant Database, Text-to-Speech and Speech-to-Text
+## Text-to-Speech, Speech-to-Text and Cloudant Database
 
-This repository documents practical activities completed as part of the IBM Cloud Computing Internship. It covers the provisioning and use of IBM Cloudant, along with the implementation of IBM Watson Text-to-Speech (TTS) and Speech-to-Text (STT) services using the Linux terminal.
+This repository documents practical activities completed as part of the IBM Cloud Computing Internship. It covers the implementation of IBM Watson Text-to-Speech (TTS) and Speech-to-Text (STT) services using the Linux terminal, followed by the provisioning and use of IBM Cloudant.
 
 ---
 
@@ -10,9 +10,9 @@ This repository documents practical activities completed as part of the IBM Clou
 
 1. Project Overview
 2. Technologies and Tools
-3. Activity 1: IBM Cloudant Database Setup
-4. Activity 2: IBM Watson Text-to-Speech
-5. Activity 3: IBM Watson Speech-to-Text
+3. Activity 1: IBM Watson Text-to-Speech
+4. Activity 2: IBM Watson Speech-to-Text
+5. Activity 3: IBM Cloudant Database Setup
 6. Execution Environment and Commands
 7. Combined Project Workflow
 8. Security and Best Practices
@@ -22,19 +22,21 @@ This repository documents practical activities completed as part of the IBM Clou
 
 ---
 
-## 1. Project Overview
+# 1. Project Overview
 
 This internship work provides practical exposure to IBM Cloud services and cloud-based Artificial Intelligence.
 
 The activities covered in this repository are:
 
-- **IBM Cloudant:** Provisioning a managed, document-oriented NoSQL database service and creating databases containing JSON documents.
 - **Text-to-Speech (TTS):** Converting written text into spoken audio using IBM Watson.
 - **Speech-to-Text (STT):** Converting audio input into written text using IBM Watson.
+- **IBM Cloudant:** Provisioning a managed, document-oriented NoSQL database service and creating databases containing JSON documents.
 
-The Cloudant activity introduces cloud database provisioning and document storage. The TTS and STT activities demonstrate how IBM Watson services can be accessed through API credentials and service endpoints from a Linux environment.
+The TTS and STT activities demonstrate how IBM Watson services can be accessed through API credentials and service endpoints from a Linux environment. The Cloudant activity introduces cloud database provisioning and document storage.
 
-## 2. Technologies and Tools
+---
+
+# 2. Technologies and Tools
 
 | Technology / Tool | Purpose |
 |---|---|
@@ -51,85 +53,9 @@ The Cloudant activity introduces cloud database provisioning and document storag
 
 ---
 
-# 3. Activity 1: IBM Cloudant Database Setup
+# 3. Activity 1: IBM Watson Text-to-Speech
 
 ## 3.1 Overview
-
-**IBM Cloudant** is a managed, document-oriented NoSQL database service available on IBM Cloud. It stores data as JSON documents inside databases and can be accessed through its web-based dashboard and APIs.
-
-## 3.2 Prerequisites
-
-Before starting, ensure that you have:
-
-- An active IBM Cloud account.
-- Access to the IBM Cloud Console.
-- The required permissions to create service instances and resources.
-
-## 3.3 Create an IBM Cloudant Instance
-
-1. Sign in to the [IBM Cloud Console](https://cloud.ibm.com/).
-2. Open **Catalog**.
-3. Search for **Cloudant**.
-4. Select the service plan that provides **IAM with Legacy Authentication**, as specified for this setup.
-5. Select the required region and resource group, if prompted.
-6. Enter an instance name. You can choose any suitable name, for example:
-   - `cloudant-3k`
-   - `cloudant-x10`
-   - Your own name or project identifier.
-7. Review the configuration and click **Create**.
-
-Wait for the service instance to finish provisioning.
-
-## 3.4 Access the Cloudant Instance
-
-1. In the IBM Cloud Console, open the navigation menu.
-2. Select **Resource List**.
-3. Locate the **Databases** category.
-4. Find the Cloudant instance you created.
-5. Select the instance name to open the Cloudant dashboard.
-
-## 3.5 Create a Database and Documents
-
-After opening the Cloudant dashboard:
-
-1. Navigate to the database section.
-2. Create a new database and provide a suitable name.
-3. Open the database.
-4. Create documents within it.
-
-Cloudant stores records as JSON documents. A database can contain multiple documents, each representing an individual data record.
-
-### Example JSON Document
-
-```json
-{
-  "name": "Sample Student",
-  "department": "Computer Science",
-  "skills": ["HTML", "CSS", "JavaScript"],
-  "status": "active"
-}
-```
-
-This is an illustrative example. Replace the sample fields with data relevant to your project.
-
-## 3.6 Cloudant Resource Structure
-
-```text
-IBM Cloud
-└── Resource List
-    └── Databases
-        └── Cloudant Service Instance
-            └── Database
-                ├── Document 1
-                ├── Document 2
-                └── Document 3
-```
-
----
-
-# 4. Activity 2: IBM Watson Text-to-Speech
-
-## 4.1 Overview
 
 **Text-to-Speech (TTS)** is an AI-powered technology that converts written text into natural-sounding speech.
 
@@ -151,7 +77,7 @@ IBM Watson Text to Speech uses speech synthesis capabilities to generate audio f
 - E-learning applications.
 - Voice-enabled applications.
 
-## 4.2 Create a Text-to-Speech Service Instance
+## 3.2 Create a Text-to-Speech Service Instance
 
 1. Navigate to the **Catalog** section in IBM Cloud.
 2. Search for **Text to Speech**.
@@ -168,7 +94,7 @@ Under the service credentials section, obtain the following details:
 
 These credentials are required to authenticate API requests and establish communication with the IBM Watson Text to Speech service.
 
-## 4.3 Implement Text-to-Speech
+## 3.3 Implement Text-to-Speech
 
 1. Navigate to the **Getting Started** section of the Text to Speech service.
 2. Review the available documentation and sample implementation.
@@ -212,9 +138,9 @@ This command plays the generated WAV audio file through the system's audio outpu
 
 ---
 
-# 5. Activity 3: IBM Watson Speech-to-Text
+# 4. Activity 2: IBM Watson Speech-to-Text
 
-## 5.1 Overview
+## 4.1 Overview
 
 **Speech-to-Text (STT)** is an AI-powered technology that converts spoken language into written text.
 
@@ -236,7 +162,7 @@ IBM Watson Speech to Text processes audio input and identifies spoken words usin
 - Accessibility solutions.
 - Voice-based search systems.
 
-## 5.2 Create a Speech-to-Text Service Instance
+## 4.2 Create a Speech-to-Text Service Instance
 
 1. Navigate to the **Catalog** section of IBM Cloud.
 2. Search for **Speech to Text**.
@@ -253,7 +179,7 @@ Access the service credentials to obtain:
 
 These credentials are required to establish an authenticated connection with the Speech-to-Text service.
 
-## 5.3 Implement Speech-to-Text
+## 4.3 Implement Speech-to-Text
 
 1. Navigate to the **Getting Started** section of the Speech to Text service.
 2. Review the provided documentation and sample implementation.
@@ -290,6 +216,82 @@ The command uses the exported API credentials to connect to IBM Cloud, process t
 
 ---
 
+# 5. Activity 3: IBM Cloudant Database Setup
+
+## 5.1 Overview
+
+**IBM Cloudant** is a managed, document-oriented NoSQL database service available on IBM Cloud. It stores data as JSON documents inside databases and can be accessed through its web-based dashboard and APIs.
+
+## 5.2 Prerequisites
+
+Before starting, ensure that you have:
+
+- An active IBM Cloud account.
+- Access to the IBM Cloud Console.
+- The required permissions to create service instances and resources.
+
+## 5.3 Create an IBM Cloudant Instance
+
+1. Sign in to the [IBM Cloud Console](https://cloud.ibm.com/).
+2. Open **Catalog**.
+3. Search for **Cloudant**.
+4. Select the service plan that provides **IAM with Legacy Authentication**, as specified for this setup.
+5. Select the required region and resource group, if prompted.
+6. Enter an instance name. You can choose any suitable name, for example:
+   - `cloudant-3k`
+   - `cloudant-x10`
+   - Your own name or project identifier.
+7. Review the configuration and click **Create**.
+
+Wait for the service instance to finish provisioning.
+
+## 5.4 Access the Cloudant Instance
+
+1. In the IBM Cloud Console, open the navigation menu.
+2. Select **Resource List**.
+3. Locate the **Databases** category.
+4. Find the Cloudant instance you created.
+5. Select the instance name to open the Cloudant dashboard.
+
+## 5.5 Create a Database and Documents
+
+After opening the Cloudant dashboard:
+
+1. Navigate to the database section.
+2. Create a new database and provide a suitable name.
+3. Open the database.
+4. Create documents within it.
+
+Cloudant stores records as JSON documents. A database can contain multiple documents, each representing an individual data record.
+
+### Example JSON Document
+
+```json
+{
+  "name": "Sample Student",
+  "department": "Computer Science",
+  "skills": ["HTML", "CSS", "JavaScript"],
+  "status": "active"
+}
+```
+
+This is an illustrative example. Replace the sample fields with data relevant to your project.
+
+## 5.6 Cloudant Resource Structure
+
+```text
+IBM Cloud
+└── Resource List
+    └── Databases
+        └── Cloudant Service Instance
+            └── Database
+                ├── Document 1
+                ├── Document 2
+                └── Document 3
+```
+
+---
+
 # 6. Execution Environment and Commands
 
 The TTS and STT activities were implemented using the Linux operating system. The Linux terminal was used for:
@@ -323,50 +325,45 @@ export IBM_STT_URL=your_service_url
 # Use the command from IBM Cloud Getting Started.
 ```
 
-**Note:** The actual service-specific commands are obtained from the **Getting Started** section of each IBM Watson service. The placeholders above must be replaced with the credentials and service URLs from the corresponding service instances.
+**Note:** The actual service-specific commands are obtained from the Getting Started section of each IBM Watson service. The placeholders above must be replaced with the credentials and service URLs from the corresponding service instances.
 
 ---
 
 # 7. Combined Project Workflow
+
+The activities are documented in the order completed: Text-to-Speech, Speech-to-Text, and then IBM Cloudant database setup.
 
 ```text
                          IBM CLOUD
                              |
              ---------------------------------
              |                               |
-        IBM Cloudant                    Watson AI Services
+        Watson AI Services              IBM Cloudant
              |                               |
-       Create Instance             -------------------------
-             |                     |                       |
-       Resource List             Text-to-Speech        Speech-to-Text
-             |                     |                       |
-        Open Cloudant          Create Instance          Create Instance
-             |                     |                       |
-       Create Database           Manage                  Manage
-             |                     |                       |
-       Create Documents        API Key + URL           API Key + URL
-             |                     |                       |
-       JSON Document          Getting Started          Getting Started
-                                   |                       |
-                              Export Variables        Export Variables
-                                   |                       |
-                              Linux Terminal          Linux Terminal
-                                   |                       |
-                                Text Input              Audio Input
-                                   |                       |
-                              Audio Output              Text Output
-                                   |                       |
-                                aplay                 Transcription
+       -----------------                Create Instance
+       |               |                     |
+  Text-to-Speech  Speech-to-Text        Resource List
+       |               |                     |
+ Create Instance  Create Instance       Open Cloudant
+       |               |                     |
+    Manage          Manage              Create Database
+       |               |                     |
+ API Key + URL   API Key + URL         Create Documents
+       |               |                     |
+ Getting Started Getting Started        JSON Documents
+       |               |
+Export Variables Export Variables
+       |               |
+ Linux Terminal  Linux Terminal
+       |               |
+   Text Input      Audio Input
+       |               |
+ Audio Output     Text Output
+       |               |
+    aplay         Transcription
 ```
 
 ## Expected Results
-
-### IBM Cloudant
-
-- A Cloudant service instance is provisioned.
-- The instance is accessible through the IBM Cloud Resource List.
-- Databases can be created within the Cloudant dashboard.
-- Multiple JSON documents can be stored inside a database.
 
 ### Text-to-Speech
 
@@ -381,6 +378,13 @@ The service converts the provided textual input into an audio file that can be p
 - **Output:** Recognized and transcribed text.
 
 The service processes an audio recording and generates its corresponding textual transcription.
+
+### IBM Cloudant
+
+- A Cloudant service instance is provisioned.
+- The instance is accessible through the IBM Cloud Resource List.
+- Databases can be created within the Cloudant dashboard.
+- Multiple JSON documents can be stored inside a database.
 
 ---
 
@@ -402,14 +406,15 @@ Through these activities, the following concepts were explored:
 
 - Navigating the IBM Cloud platform and service catalog.
 - Creating and managing cloud service instances.
-- Provisioning a managed NoSQL database using IBM Cloudant.
-- Creating databases and storing JSON documents.
+- Understanding Text-to-Speech and Speech-to-Text technologies.
+- Generating speech from textual input using IBM Watson.
+- Converting audio input into text using IBM Watson.
 - Generating and accessing API credentials.
 - Understanding API keys and service endpoints.
-- Integrating IBM Watson AI services.
-- Understanding speech synthesis and speech recognition.
 - Executing cloud service commands using the Linux terminal.
 - Working with environment variables in Linux.
+- Provisioning a managed NoSQL database using IBM Cloudant.
+- Creating databases and storing JSON documents.
 - Understanding cloud-based REST API integration.
 - Exploring practical applications of Artificial Intelligence and cloud computing.
 
@@ -417,11 +422,11 @@ Through these activities, the following concepts were explored:
 
 # 10. Conclusion
 
-These activities provided practical exposure to IBM Cloud and its database and AI-powered services.
-
-The Cloudant activity demonstrated the process of provisioning a managed NoSQL database, accessing the service through the IBM Cloud Resource List, and creating databases containing JSON documents.
+These activities provided practical exposure to IBM Cloud and its AI-powered and database services.
 
 The Text-to-Speech and Speech-to-Text activities demonstrated how IBM Watson services can convert between textual and audio formats. The process of creating service instances, retrieving API credentials from the Manage section, referring to the Getting Started documentation, exporting environment variables, and executing commands through the Linux terminal helped develop an understanding of cloud service integration and practical API implementation.
+
+The Cloudant activity demonstrated the process of provisioning a managed NoSQL database, accessing the service through the IBM Cloud Resource List, and creating databases containing JSON documents.
 
 Overall, these activities highlight the role of IBM Cloud services in building data-driven, intelligent, accessible, and voice-enabled applications.
 
@@ -437,8 +442,8 @@ Overall, these activities highlight the role of IBM Cloud services in building d
 ---
 
 **Internship:** IBM Cloud Computing  
-**Activities:** Cloudant Database Setup, Text-to-Speech and Speech-to-Text  
+**Activities:** Text-to-Speech, Speech-to-Text and Cloudant Database Setup  
 **Cloud Platform:** IBM Cloud  
-**Services:** IBM Cloudant, IBM Watson Text to Speech, IBM Watson Speech to Text  
+**Services:** IBM Watson Text to Speech, IBM Watson Speech to Text, IBM Cloudant  
 **Operating System:** Linux (Ubuntu)  
 **Execution Environment:** Linux Terminal
