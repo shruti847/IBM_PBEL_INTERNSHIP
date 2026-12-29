@@ -1,449 +1,288 @@
-# IBM Cloud Computing Internship
+# IBM PBEL Cloud Computing Internship
 
-## Text-to-Speech, Speech-to-Text and Cloudant Database
-
-This repository documents practical activities completed as part of the IBM Cloud Computing Internship. It covers the implementation of IBM Watson Text-to-Speech (TTS) and Speech-to-Text (STT) services using the Linux terminal, followed by the provisioning and use of IBM Cloudant.
-
----
+This repository documents the tools and services studied during the IBM Project Based Experiential Learning (PBEL) Cloud Computing internship. All commands were prepared for **Ubuntu Linux (x86-64)**.
 
 ## Table of Contents
 
-1. Project Overview
-2. Technologies and Tools
-3. Activity 1: IBM Watson Text-to-Speech
-4. Activity 2: IBM Watson Speech-to-Text
-5. Activity 3: IBM Cloudant Database Setup
-6. Execution Environment and Commands
-7. Combined Project Workflow
-8. Security and Best Practices
-9. Learning Outcomes
-10. Conclusion
-11. References
+1. [Prerequisites](#1-prerequisites)
+2. [Watson Text to Speech](#2-watson-text-to-speech)
+3. [Watson Speech to Text](#3-watson-speech-to-text)
+4. [IBM Cloudant Database](#4-ibm-cloudant-database)
+5. [Postman and Data Retrieval](#5-postman-and-data-retrieval)
+6. [Docker Hub and Docker Desktop](#6-docker-hub-and-docker-desktop)
+7. [Minikube](#7-minikube)
+8. [IBM Cloud CLI](#8-ibm-cloud-cli)
+9. [IBM Cloud Container Registry](#9-ibm-cloud-container-registry)
+10. [IBM Cloud Code Engine](#10-ibm-cloud-code-engine)
+11. [Security and Clean-up](#11-security-and-clean-up)
 
----
+## 1. Prerequisites
 
-# 1. Project Overview
-
-This internship work provides practical exposure to IBM Cloud services and cloud-based Artificial Intelligence.
-
-The activities covered in this repository are:
-
-- **Text-to-Speech (TTS):** Converting written text into spoken audio using IBM Watson.
-- **Speech-to-Text (STT):** Converting audio input into written text using IBM Watson.
-- **IBM Cloudant:** Provisioning a managed, document-oriented NoSQL database service and creating databases containing JSON documents.
-
-The TTS and STT activities demonstrate how IBM Watson services can be accessed through API credentials and service endpoints from a Linux environment. The Cloudant activity introduces cloud database provisioning and document storage.
-
----
-
-# 2. Technologies and Tools
-
-| Technology / Tool | Purpose |
-|---|---|
-| IBM Cloud | Cloud computing platform |
-| IBM Cloudant | Managed document-oriented NoSQL database |
-| IBM Watson Text to Speech | Converts text into spoken audio |
-| IBM Watson Speech to Text | Converts audio into written text |
-| IAM with Legacy Authentication | Cloudant service plan selected for the setup |
-| REST API | Communication with IBM Watson cloud services |
-| Linux (Ubuntu) | Operating system and execution environment |
-| Linux Terminal | Running commands and configuring environment variables |
-| ALSA (`aplay`) | Playing generated audio files |
-| JSON | Document format used by Cloudant |
-
----
-
-# 3. Activity 1: IBM Watson Text-to-Speech
-
-## 3.1 Overview
-
-**Text-to-Speech (TTS)** is an AI-powered technology that converts written text into natural-sounding speech.
-
-IBM Watson Text to Speech uses speech synthesis capabilities to generate audio from textual input. It allows applications to produce spoken responses, making information more accessible and enabling voice-based interactions.
-
-### Working Principle
-
-1. The user provides textual input.
-2. The application sends the text to the IBM Watson Text to Speech service.
-3. The service processes the input using its speech synthesis capabilities.
-4. The generated speech is returned as an audio response.
-5. The audio output can be saved and played on the local system.
-
-### Applications
-
-- Voice assistants.
-- Accessibility solutions.
-- Automated announcements.
-- E-learning applications.
-- Voice-enabled applications.
-
-## 3.2 Create a Text-to-Speech Service Instance
-
-1. Navigate to the **Catalog** section in IBM Cloud.
-2. Search for **Text to Speech**.
-3. Select the IBM Watson Text to Speech service.
-4. Configure the required service details and select an available pricing plan.
-5. Create the service instance.
-
-Once the instance is successfully created, navigate to the **Manage** section of the service.
-
-Under the service credentials section, obtain the following details:
-
-- API Key
-- Service URL
-
-These credentials are required to authenticate API requests and establish communication with the IBM Watson Text to Speech service.
-
-## 3.3 Implement Text-to-Speech
-
-1. Navigate to the **Getting Started** section of the Text to Speech service.
-2. Review the available documentation and sample implementation.
-3. Copy the provided Text-to-Speech command.
-4. Open the Linux terminal.
-5. Export the API key and service URL obtained from the Manage section.
-6. Execute the command copied from the Getting Started section.
-7. Play the generated audio file using the `aplay` command.
-
-### Commands Executed in the Linux Terminal
-
-**Command 1: Export the API Key**
+- An IBM Cloud account: <https://cloud.ibm.com>
+- A Postman account: <https://www.postman.com>
+- A Docker Hub account: <https://hub.docker.com>
+- Basic utilities:
 
 ```bash
-export IBM_TTS_KEY=your_api_key
+sudo apt update
+sudo apt install -y curl ca-certificates
 ```
 
-Replace `your_api_key` with the API key obtained from the Manage section of the IBM Cloud service instance.
+> Replace every value written as `<...>` with your own. Some IBM Cloud services may require an upgraded account.
 
-**Command 2: Export the Service URL**
+## 2. Watson Text to Speech
+
+Text to Speech (TTS) converts written text into audio.
+
+**Setup:** In the IBM Cloud catalog, create a *Text to Speech* instance. Open **Manage** and copy the **API key** and **URL**.
 
 ```bash
-export IBM_TTS_URL=your_service_url
+export TTS_APIKEY="<tts-api-key>"
+export TTS_URL="<tts-service-url>"
+
+curl -X POST -u "apikey:$TTS_APIKEY" \
+  -H "Content-Type: application/json" \
+  -H "Accept: audio/wav" \
+  -d '{"text":"Welcome to the IBM Cloud internship."}' \
+  --output speech.wav \
+  "$TTS_URL/v1/synthesize?voice=en-US_MichaelV3Voice"
+
+aplay speech.wav
 ```
 
-Replace `your_service_url` with the service URL obtained from the Manage section.
+## 3. Watson Speech to Text
 
-**Command 3: Execute the Text-to-Speech Code**
+Speech to Text (STT) converts audio into a written transcript.
 
-Execute the command provided in the **Getting Started** section of the IBM Watson Text to Speech service.
-
-This command uses the exported credentials to send the textual input to IBM Cloud and generates the corresponding audio file.
-
-**Command 4: Play the Generated Audio**
+**Setup:** Create a *Speech to Text* instance and copy its **API key** and **URL**.
 
 ```bash
-aplay file.wav
+export STT_APIKEY="<stt-api-key>"
+export STT_URL="<stt-service-url>"
+
+curl -X POST -u "apikey:$STT_APIKEY" \
+  -H "Content-Type: audio/wav" \
+  --data-binary @speech.wav \
+  "$STT_URL/v1/recognize"
 ```
 
-This command plays the generated WAV audio file through the system's audio output device.
+The response is a JSON object containing the transcript and a confidence score.
 
----
+## 4. IBM Cloudant Database
 
-# 4. Activity 2: IBM Watson Speech-to-Text
+Cloudant is a managed NoSQL database that stores data as JSON documents and is accessed through an HTTP API.
 
-## 4.1 Overview
+### 4.1 Create the instance
 
-**Speech-to-Text (STT)** is an AI-powered technology that converts spoken language into written text.
+1. In the IBM Cloud catalog, select **Cloudant**.
+2. Choose a region and plan, and select an authentication method that includes **IAM**.
+3. After provisioning, open **Service credentials** and create a new credential.
+4. Note the `apikey` and `url` values.
 
-IBM Watson Speech to Text processes audio input and identifies spoken words using speech recognition technology. It generates a textual transcription that can be used for documentation, communication, and other automated applications.
+### 4.2 Create the database and add data
 
-### Working Principle
-
-1. The user provides an audio recording as input.
-2. The application sends the audio file to the IBM Watson Speech to Text service.
-3. The service analyzes the audio and recognizes the spoken language.
-4. The recognized speech is returned in textual format.
-5. The transcribed text is displayed or stored locally.
-
-### Applications
-
-- Automatic transcription.
-- Voice-controlled applications.
-- Meeting documentation.
-- Accessibility solutions.
-- Voice-based search systems.
-
-## 4.2 Create a Speech-to-Text Service Instance
-
-1. Navigate to the **Catalog** section of IBM Cloud.
-2. Search for **Speech to Text**.
-3. Select the IBM Watson Speech to Text service.
-4. Configure the service details and select an available pricing plan.
-5. Create the service instance.
-
-After successful creation, navigate to the **Manage** section.
-
-Access the service credentials to obtain:
-
-- API Key
-- Service URL
-
-These credentials are required to establish an authenticated connection with the Speech-to-Text service.
-
-## 4.3 Implement Speech-to-Text
-
-1. Navigate to the **Getting Started** section of the Speech to Text service.
-2. Review the provided documentation and sample implementation.
-3. Copy the Speech-to-Text command provided by IBM Cloud.
-4. Open the Linux terminal.
-5. Export the API key and service URL obtained from the Manage section.
-6. Execute the command copied from the Getting Started section.
-7. Provide the audio input as required by the implementation.
-8. View the recognized speech in the terminal output.
-
-### Commands Executed in the Linux Terminal
-
-**Command 1: Export the API Key**
-
-```bash
-export IBM_STT_KEY=your_api_key
-```
-
-Replace `your_api_key` with the API key obtained from the Manage section of the IBM Cloud service instance.
-
-**Command 2: Export the Service URL**
-
-```bash
-export IBM_STT_URL=your_service_url
-```
-
-Replace `your_service_url` with the service URL obtained from the Manage section.
-
-**Command 3: Execute the Speech-to-Text Code**
-
-Execute the command provided in the **Getting Started** section of the IBM Watson Speech to Text service.
-
-The command uses the exported API credentials to connect to IBM Cloud, process the audio input, and return the recognized speech as text.
-
----
-
-# 5. Activity 3: IBM Cloudant Database Setup
-
-## 5.1 Overview
-
-**IBM Cloudant** is a managed, document-oriented NoSQL database service available on IBM Cloud. It stores data as JSON documents inside databases and can be accessed through its web-based dashboard and APIs.
-
-## 5.2 Prerequisites
-
-Before starting, ensure that you have:
-
-- An active IBM Cloud account.
-- Access to the IBM Cloud Console.
-- The required permissions to create service instances and resources.
-
-## 5.3 Create an IBM Cloudant Instance
-
-1. Sign in to the [IBM Cloud Console](https://cloud.ibm.com/).
-2. Open **Catalog**.
-3. Search for **Cloudant**.
-4. Select the service plan that provides **IAM with Legacy Authentication**, as specified for this setup.
-5. Select the required region and resource group, if prompted.
-6. Enter an instance name. You can choose any suitable name, for example:
-   - `cloudant-3k`
-   - `cloudant-x10`
-   - Your own name or project identifier.
-7. Review the configuration and click **Create**.
-
-Wait for the service instance to finish provisioning.
-
-## 5.4 Access the Cloudant Instance
-
-1. In the IBM Cloud Console, open the navigation menu.
-2. Select **Resource List**.
-3. Locate the **Databases** category.
-4. Find the Cloudant instance you created.
-5. Select the instance name to open the Cloudant dashboard.
-
-## 5.5 Create a Database and Documents
-
-After opening the Cloudant dashboard:
-
-1. Navigate to the database section.
-2. Create a new database and provide a suitable name.
-3. Open the database.
-4. Create documents within it.
-
-Cloudant stores records as JSON documents. A database can contain multiple documents, each representing an individual data record.
-
-### Example JSON Document
+1. Open the **Cloudant Dashboard**.
+2. Select **Create Database**, enter `students`, and choose **Non-partitioned**.
+3. Select **Create Document** and save a record:
 
 ```json
 {
-  "name": "Sample Student",
-  "department": "Computer Science",
-  "skills": ["HTML", "CSS", "JavaScript"],
-  "status": "active"
+  "_id": "student001",
+  "name": "Asha",
+  "course": "B.Tech CSE",
+  "year": 4
 }
 ```
 
-This is an illustrative example. Replace the sample fields with data relevant to your project.
+## 5. Postman and Data Retrieval
 
-## 5.6 Cloudant Resource Structure
-
-```text
-IBM Cloud
-└── Resource List
-    └── Databases
-        └── Cloudant Service Instance
-            └── Database
-                ├── Document 1
-                ├── Document 2
-                └── Document 3
-```
-
----
-
-# 6. Execution Environment and Commands
-
-The TTS and STT activities were implemented using the Linux operating system. The Linux terminal was used for:
-
-- Accessing and configuring IBM Cloud service credentials.
-- Exporting API keys and service URLs as environment variables.
-- Executing the commands provided in the Getting Started documentation.
-- Generating audio output using Text-to-Speech.
-- Playing generated audio files using the `aplay` utility.
-- Processing audio input using Speech-to-Text.
-- Displaying the recognized text in the terminal.
-
-### Combined TTS and STT Command Reference
+Register at Postman, then install the desktop application:
 
 ```bash
-# Text-to-Speech API credentials
-export IBM_TTS_KEY=your_api_key
-export IBM_TTS_URL=your_service_url
-
-# Execute the Text-to-Speech command
-# Use the command from IBM Cloud Getting Started.
-
-# Play the generated audio file
-aplay file.wav
-
-# Speech-to-Text API credentials
-export IBM_STT_KEY=your_api_key
-export IBM_STT_URL=your_service_url
-
-# Execute the Speech-to-Text command
-# Use the command from IBM Cloud Getting Started.
+sudo snap install postman
 ```
 
-**Note:** The actual service-specific commands are obtained from the Getting Started section of each IBM Watson service. The placeholders above must be replaced with the credentials and service URLs from the corresponding service instances.
+### 5.1 Generate an IAM access token
 
----
+- **Method:** `POST`
+- **URL:** `https://iam.cloud.ibm.com/identity/token`
+- **Body** (`x-www-form-urlencoded`):
 
-# 7. Combined Project Workflow
+| Key | Value |
+|---|---|
+| `grant_type` | `urn:ibm:params:oauth:grant-type:apikey` |
+| `apikey` | `<cloudant-api-key>` |
 
-The activities are documented in the order completed: Text-to-Speech, Speech-to-Text, and then IBM Cloudant database setup.
+Copy `access_token` from the response. In each request below, select **Authorization → Bearer Token** and paste it. Tokens expire after about one hour.
 
-```text
-                         IBM CLOUD
-                             |
-             ---------------------------------
-             |                               |
-        Watson AI Services              IBM Cloudant
-             |                               |
-       -----------------                Create Instance
-       |               |                     |
-  Text-to-Speech  Speech-to-Text        Resource List
-       |               |                     |
- Create Instance  Create Instance       Open Cloudant
-       |               |                     |
-    Manage          Manage              Create Database
-       |               |                     |
- API Key + URL   API Key + URL         Create Documents
-       |               |                     |
- Getting Started Getting Started        JSON Documents
-       |               |
-Export Variables Export Variables
-       |               |
- Linux Terminal  Linux Terminal
-       |               |
-   Text Input      Audio Input
-       |               |
- Audio Output     Text Output
-       |               |
-    aplay         Transcription
+### 5.2 Retrieve and manage data
+
+| Operation | Method | URL |
+|---|---|---|
+| List databases | `GET` | `<cloudant-url>/_all_dbs` |
+| Retrieve all documents | `GET` | `<cloudant-url>/students/_all_docs?include_docs=true` |
+| Retrieve one document | `GET` | `<cloudant-url>/students/student001` |
+| Search documents | `POST` | `<cloudant-url>/students/_find` |
+| Add a document | `POST` | `<cloudant-url>/students` |
+| Update a document | `PUT` | `<cloudant-url>/students/student001` |
+| Delete a document | `DELETE` | `<cloudant-url>/students/student001?rev=<rev>` |
+
+Search body (raw JSON):
+
+```json
+{ "selector": { "year": 4 } }
 ```
 
-## Expected Results
+An update requires the current `_rev` value in the request body.
 
-### Text-to-Speech
+## 6. Docker Hub and Docker Desktop
 
-- **Input:** Written text.
-- **Output:** Generated speech in WAV audio format.
+Docker packages an application and its dependencies into a portable **image**. A **container** is a running instance of an image.
 
-The service converts the provided textual input into an audio file that can be played locally.
+### 6.1 Install Docker Desktop
 
-### Speech-to-Text
+Docker Desktop requires Ubuntu 24.04 LTS or 26.04 LTS and virtualisation support. First, add Docker's repository:
 
-- **Input:** Audio recording.
-- **Output:** Recognized and transcribed text.
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt update
+```
 
-The service processes an audio recording and generates its corresponding textual transcription.
+Download the package and install it:
 
-### IBM Cloudant
+```bash
+curl -LO https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb
+sudo apt install ./docker-desktop-amd64.deb
+systemctl --user start docker-desktop
+docker --version
+```
 
-- A Cloudant service instance is provisioned.
-- The instance is accessible through the IBM Cloud Resource List.
-- Databases can be created within the Cloudant dashboard.
-- Multiple JSON documents can be stored inside a database.
+### 6.2 Create an image and container
 
----
+```bash
+mkdir docker-demo && cd docker-demo
+echo '<h1>Hello from IBM PBEL Internship</h1>' > index.html
+cat > Dockerfile << 'EOF'
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+EOF
 
-# 8. Security and Best Practices
+docker build -t myapp:v1 .
+docker run -d -p 8080:80 --name myapp-container myapp:v1
+curl http://localhost:8080
+```
 
-- Do not publish API keys, passwords, service credentials, or other secrets in a public GitHub repository.
-- Store credentials in environment variables or a secure secrets manager.
-- Do not commit files containing actual credentials.
-- Grant only the permissions required by the application.
-- Use meaningful names for service instances, databases, and documents.
-- Avoid storing unnecessary personal or sensitive information in test databases.
-- Replace all example values and placeholders with the appropriate values only in your local environment.
+### 6.3 Repository, tag and push
 
----
+A **repository** holds versions of an image, and a **tag** identifies a version. Create a repository named `myapp` on Docker Hub, then run:
 
-# 9. Learning Outcomes
+```bash
+docker login
+docker tag myapp:v1 <dockerhub-username>/myapp:v1
+docker push <dockerhub-username>/myapp:v1
+docker pull <dockerhub-username>/myapp:v1
+```
 
-Through these activities, the following concepts were explored:
+### 6.4 Common commands
 
-- Navigating the IBM Cloud platform and service catalog.
-- Creating and managing cloud service instances.
-- Understanding Text-to-Speech and Speech-to-Text technologies.
-- Generating speech from textual input using IBM Watson.
-- Converting audio input into text using IBM Watson.
-- Generating and accessing API credentials.
-- Understanding API keys and service endpoints.
-- Executing cloud service commands using the Linux terminal.
-- Working with environment variables in Linux.
-- Provisioning a managed NoSQL database using IBM Cloudant.
-- Creating databases and storing JSON documents.
-- Understanding cloud-based REST API integration.
-- Exploring practical applications of Artificial Intelligence and cloud computing.
+| Command | Purpose |
+|---|---|
+| `docker images` | List images |
+| `docker ps -a` | List all containers |
+| `docker logs myapp-container` | View container logs |
+| `docker stop myapp-container` | Stop a container |
+| `docker start myapp-container` | Start a container |
+| `docker rm myapp-container` | Remove a stopped container |
+| `docker rmi myapp:v1` | Remove an image tag |
 
----
+## 7. Minikube
 
-# 10. Conclusion
+Minikube runs a local Kubernetes cluster for learning and testing.
 
-These activities provided practical exposure to IBM Cloud and its AI-powered and database services.
+```bash
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
 
-The Text-to-Speech and Speech-to-Text activities demonstrated how IBM Watson services can convert between textual and audio formats. The process of creating service instances, retrieving API credentials from the Manage section, referring to the Getting Started documentation, exporting environment variables, and executing commands through the Linux terminal helped develop an understanding of cloud service integration and practical API implementation.
+minikube start --driver=docker
+minikube status
+minikube kubectl -- get nodes
+```
 
-The Cloudant activity demonstrated the process of provisioning a managed NoSQL database, accessing the service through the IBM Cloud Resource List, and creating databases containing JSON documents.
+Deploy the image built earlier:
 
-Overall, these activities highlight the role of IBM Cloud services in building data-driven, intelligent, accessible, and voice-enabled applications.
+```bash
+minikube image load myapp:v1
+minikube kubectl -- create deployment myapp --image=myapp:v1
+minikube kubectl -- expose deployment myapp --type=NodePort --port=80
+minikube service myapp --url
+```
 
----
+## 8. IBM Cloud CLI
 
-# 11. References
+```bash
+curl -fsSL https://clis.cloud.ibm.com/install/linux | sh
+ibmcloud --version
 
-- [IBM Cloud Console](https://cloud.ibm.com/)
-- [IBM Cloudant Documentation](https://cloud.ibm.com/docs/Cloudant)
-- [IBM Watson Text to Speech Documentation](https://cloud.ibm.com/docs/text-to-speech)
-- [IBM Watson Speech to Text Documentation](https://cloud.ibm.com/docs/speech-to-text)
+ibmcloud login -r us-south        # add --sso for a federated ID
+ibmcloud target -g Default
 
----
+ibmcloud plugin install container-registry
+ibmcloud plugin install code-engine
+ibmcloud plugin list
+```
 
-**Internship:** IBM Cloud Computing  
-**Activities:** Text-to-Speech, Speech-to-Text and Cloudant Database Setup  
-**Cloud Platform:** IBM Cloud  
-**Services:** IBM Watson Text to Speech, IBM Watson Speech to Text, IBM Cloudant  
-**Operating System:** Linux (Ubuntu)  
-**Execution Environment:** Linux Terminal
+## 9. IBM Cloud Container Registry
+
+Container Registry is a private registry for storing images in IBM Cloud.
+
+```bash
+ibmcloud cr region-set us-south
+ibmcloud cr namespace-add <namespace>
+ibmcloud cr login
+
+docker tag myapp:v1 us.icr.io/<namespace>/myapp:v1
+docker push us.icr.io/<namespace>/myapp:v1
+ibmcloud cr image-list
+```
+
+## 10. IBM Cloud Code Engine
+
+Code Engine is a serverless platform that runs containerised applications without server management.
+
+Create an API key under **Manage → Access (IAM) → API keys**, then run:
+
+```bash
+ibmcloud ce project create --name pbel-project
+ibmcloud ce project select --name pbel-project
+
+ibmcloud ce secret create --format registry --name icr-secret \
+  --server us.icr.io --username iamapikey --password <ibm-cloud-api-key>
+
+ibmcloud ce application create --name myapp \
+  --image us.icr.io/<namespace>/myapp:v1 \
+  --registry-secret icr-secret --port 80
+
+ibmcloud ce application get --name myapp
+```
+
+Open the URL shown in the output to view the deployed application.
+
+## 11. Security and Clean-up
+
+- Never commit API keys, tokens or service credentials to GitHub.
+- Delete unused resources to avoid charges:
+
+```bash
+ibmcloud ce application delete --name myapp
+ibmcloud ce project delete --name pbel-project
+ibmcloud cr image-rm us.icr.io/<namespace>/myapp:v1
+minikube delete
+```
+
+## Author
+
+**Shruti Mishra**, B.Tech Computer Science
