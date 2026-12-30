@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBM Cloud Text to Speech and Speech to Text demo</title>
+<style>
+  :root { color-scheme: light; --bg:#f4f7fb; --card:#ffffff; --text:#14213d; --line:#c5d3ea; --accent:#0f62fe; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg:#101828; --card:#1b2538; --text:#e8eefb; --line:#34425e; --accent:#78a9ff; }
+  }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+  main { max-width:44rem; margin:auto; padding:2rem 1rem; }
+  h1 { font-size:1.8rem; line-height:1.25; }
+  section { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); padding:1rem 1.25rem; margin-top:1.5rem; }
+  h2 { font-size:1.2rem; margin-top:0; }
+  audio { width:100%; }
+  p.output { white-space:pre-wrap; border-left:3px solid var(--line); padding-left:1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>IBM Cloud Text to Speech and Speech to Text</h1>
+  <p>Saved results from my IBM PBEL Cloud Computing internship.</p>
+
+  <section>
+    <h2>Text to Speech</h2>
+    <p>Text given to the service:</p>
+    <p class="output">Cloud computing is the delivery of computing services such as servers storage database netowrking and software over the internet instead of using local computers or physical hardware.
+    </p>
+    <p>Audio it produced:</p>
+    <audio controls src="audio/cloud_computing.wav"></audio>
+  </section>
+
+  <section>
+    <h2>Speech to Text</h2>
+    <p>Audio given to the service:</p>
+    <audio controls src="audio/cloud_computing.wav"
+      onplay="document.getElementById('transcript').hidden = false"></audio>
+    <p>Transcript it returned:</p>
+    <p class="output" id="transcript" hidden>Cloud computing is the delivery of computing services such as servers storage database netowrking and software over the internet instead of using local computers or physical hardware</p>
+  </section>
+</main>
+</body>
+</html>
