@@ -31,6 +31,9 @@ sudo apt install -y curl ca-certificates
 > Replace every value written as `<...>` with your own. Some IBM Cloud services may require an upgraded account.
 
 ## 2. Watson Text to Speech
+## 🔗 Live Demo
+
+[View the Text to Speech and Speech to Text demo](https://lustrous-fenglisu-eea0c0.netlify.app/)
 
 Text to Speech (TTS) converts written text into audio.
 
@@ -65,9 +68,7 @@ curl -X POST -u "apikey:$STT_APIKEY" \
   --data-binary @speech.wav \
   "$STT_URL/v1/recognize"
 ```
-## 🔗 Live Demo
 
-[View the Text to Speech and Speech to Text demo](https://lustrous-fenglisu-eea0c0.netlify.app/)
 
 ## 4. IBM Cloudant Database
 
