@@ -65,8 +65,9 @@ curl -X POST -u "apikey:$STT_APIKEY" \
   --data-binary @speech.wav \
   "$STT_URL/v1/recognize"
 ```
+## 🔗 Live Demo
 
-The response is a JSON object containing the transcript and a confidence score.
+[View the Text to Speech and Speech to Text demo](https://lustrous-fenglisu-eea0c0.netlify.app/)
 
 ## 4. IBM Cloudant Database
 
